@@ -1,9 +1,9 @@
-import type {ImageProps} from "expo-image";
+import type { ImageSourcePropType } from "react-native";
 
 declare global {
     interface TabIconProps {
         focused: boolean;
-        icon: ImageProps['source']
+        icon: ImageSourcePropType
     }
 }
 
