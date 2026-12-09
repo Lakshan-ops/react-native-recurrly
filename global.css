@@ -45,7 +45,6 @@
     --font-sans-extrabold: "PlusJakartaSans-ExtraBold";
 }
 
-/* NativeWind 5.0.0-rc.0 can ignore font values declared only in @theme on iOS/Android. */
 :root {
     --font-sans: "PlusJakartaSans-Regular";
     --font-sans-light: "PlusJakartaSans-Light";
