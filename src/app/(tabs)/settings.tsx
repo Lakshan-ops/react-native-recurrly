@@ -1,4 +1,4 @@
-import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, Text, View } from 'react-native';
 import { SafeAreaView as RnSafeAreaView } from "react-native-safe-area-context";
 import { styled } from "nativewind";
 import { useClerk, useUser } from '@clerk/expo';
@@ -26,11 +26,24 @@ const Settings = () => {
       await signOut();
     } catch (error) {
       setSigningOut(false);
-      Alert.alert("Couldn't sign out", getAuthErrorMessage(error));
+      const message = getAuthErrorMessage(error);
+      if (Platform.OS === 'web') {
+        window.alert(`Couldn't sign out\n\n${message}`);
+      } else {
+        Alert.alert("Couldn't sign out", message);
+      }
     }
   };
 
   const confirmSignOut = () => {
+    // react-native-web's Alert.alert is a no-op, so web uses the browser's confirm dialog.
+    if (Platform.OS === 'web') {
+      if (window.confirm("Sign out of Recurly?\n\nYou'll need to sign in again to see your subscriptions.")) {
+        void handleSignOut();
+      }
+      return;
+    }
+
     Alert.alert('Sign out of Recurly?', "You'll need to sign in again to see your subscriptions.", [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Sign out', style: 'destructive', onPress: () => void handleSignOut() },
