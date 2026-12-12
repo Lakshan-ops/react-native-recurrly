@@ -1,6 +1,8 @@
 import { Redirect } from 'expo-router';
+import { useAuth } from '@clerk/expo';
 
-// Make the Home tab the first screen when the app launches.
+// Entry route: send signed-in users to Home and everyone else to sign in.
 export default function IndexRoute() {
-  return <Redirect href="/home" />;
+  const { isSignedIn } = useAuth();
+  return <Redirect href={isSignedIn ? '/home' : '/sign-in'} />;
 }

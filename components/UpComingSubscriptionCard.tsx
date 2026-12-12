@@ -3,7 +3,7 @@ import React from 'react';
 import {formatCurrency} from "../lib/utility";
 
 
-const UpComingSubscriptionCard = ({ name , price , daysLeft , icon , currency}) => {
+const UpComingSubscriptionCard = ({ name , price , daysLeft , icon , currency}: UpcomingSubscriptionCardProps) => {
   return (
     <View className="upcoming-card">
       <View className="upcoming-row">

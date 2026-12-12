@@ -2,8 +2,8 @@ import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
 import {Link} from "expo-router";
 import {SafeAreaView as RnSafeAreaView} from "react-native-safe-area-context";
 import {styled} from "nativewind";
-import images from "../../../constants/images";
-import {HOME_BALANCE, HOME_SUBSCRIPTIONS, HOME_USER, UPCOMING_SUBSCRIPTIONS} from "../../../constants/data";
+import {HOME_BALANCE, HOME_SUBSCRIPTIONS, UPCOMING_SUBSCRIPTIONS} from "../../../constants/data";
+import HomeUser from "../../../components/HomeUser";
 import {icons} from "../../../constants/icons";
 import {formatCurrency} from "../../../lib/utility";
 import dayjs from "dayjs";
@@ -26,10 +26,7 @@ export default function App() {
                   ListHeaderComponent={() => (
                       <>
                           <View className="home-header">
-                              <View className="home-user">
-                                  <Image source={images.avatar} className="home-avatar"/>
-                                  <Text className="home-user-name">{HOME_USER.name}</Text>
-                              </View>
+                              <HomeUser/>
 
                               <Image source={icons.add} className="home-add-icon"/>
 
@@ -60,20 +57,21 @@ export default function App() {
                               />
                           </View>
 
-                          <ListHeading title="All subscription"/>
+                          <ListHeading title="All Subscription"/>
                       </>
                   )}
-              data={HOME_SUBSCRIPTIONS}
-              keyExtractor={(item) => item.id}
-              renderItem={({item}) => (<SubscriptionCard {... item}
-              expanded={expandedSubscriptions === item.id}
-              onPress={() => setExpandedSubscriptions((currentId) => currentId === item.id ? null : item.id)}
-              />)}
-              extraData={expandedSubscriptions}
-              ItemSeparatorComponent={() => <View className="h-4"/>}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={<Text className="home-empty-state">No subscriptions yet.</Text>}
-              />
+
+                  data={HOME_SUBSCRIPTIONS}
+                  keyExtractor={(item) => item.id}
+                  renderItem={({item}) => (<SubscriptionCard {... item}
+                  expanded={expandedSubscriptions === item.id}
+                  onPress={() => setExpandedSubscriptions((currentId) => currentId === item.id ? null : item.id)}
+                  />)}
+                  extraData={expandedSubscriptions}
+                  ItemSeparatorComponent={() => <View className="h-4"/>}
+                  showsVerticalScrollIndicator={false}
+                  ListEmptyComponent={<Text className="home-empty-state">No subscriptions yet.</Text>}
+                  />
       </SafeAreaView>
   );
 }
